@@ -11,7 +11,7 @@ help_text() {
 	echo "	-d --device <device> || example: --device sda"
 	echo "	-e --efi || for efi installation"
 	echo ""
-	echo -e "==============================${CLEAR}"
+	echo -e "==============================${CLEAR}\n"
 }
 
 checkcmd() {
@@ -58,7 +58,7 @@ efi_install() {
 	echo -e "\n${CYAN}##### EFI AUTOINSTALL FINISHED #####${CLEAR}\n"
 }
 
-echo -e "\n${CYAN}##### GETARCH - AUTOINSTALL SCRIPT IN BASH FOR ARCH #####${CLEAR}\n"
+echo -e "\n${CYAN}##### GetArch - AUTOINSTALL BASH SCRIPT FOR ARCH #####${CLEAR}\n"
 
 if [ -z "$1" ]; then
 	echo -e "${YELLOW}Usage: getarch --device <device> <options> || -h --help for help${CLEAR}\n"
