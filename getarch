@@ -11,7 +11,7 @@ help_text() {
 	echo "	-d --device <device> || example: --device sda"
 	echo "	-e --efi || for efi installation"
 	echo ""
-	echo -e "==============================${CLEAR}"
+	echo -e "==============================${CLEAR}\n"
 }
 
 checkcmd() {
@@ -31,6 +31,7 @@ legacy_install() {
 	checkcmd mount "$rootpart" /mnt
 	checkcmd pacstrap -K /mnt base linux linux-firmware
 	checkcmd genfstab -U /mnt >> /mnt/etc/fstab
+	echo -e "\n${YELLOW}===== ENTER PASSWORD =====${CLEAR}\n"
 	checkcmd chrootcmd passwd
 	checkcmd chrootcmd pacman -Syyu --noconfirm grub dhcpcd sudo vi vim
 	checkcmd chrootcmd mkinitcpio -P
@@ -50,6 +51,7 @@ efi_install() {
 	checkcmd mount "$efipart" /mnt/boot
 	checkcmd pacstrap -K /mnt base linux linux-firmware
 	checkcmd genfstab -U /mnt >> /mnt/etc/fstab
+	echo -e "\n${YELLOW}===== ENTER PASSWORD =====${CLEAR}\n"
 	checkcmd chrootcmd passwd
 	checkcmd chrootcmd pacman -Syyu --noconfirm grub efibootmgr dhcpcd sudo vi vim
 	checkcmd chrootcmd mkinitcpio -P
@@ -58,7 +60,7 @@ efi_install() {
 	echo -e "\n${CYAN}##### EFI AUTOINSTALL FINISHED #####${CLEAR}\n"
 }
 
-echo -e "\n${CYAN}##### GETARCH - AUTOINSTALL SCRIPT IN BASH FOR ARCH #####${CLEAR}\n"
+echo -e "\n${CYAN}##### GetArch - AUTOINSTALL BASH SCRIPT FOR ARCH #####${CLEAR}\n"
 
 if [ -z "$1" ]; then
 	echo -e "${YELLOW}Usage: getarch --device <device> <options> || -h --help for help${CLEAR}\n"
