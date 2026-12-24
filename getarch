@@ -10,6 +10,7 @@ help_text() {
 	echo "Options:"
 	echo "	-d --device <device> || example: --device sda"
 	echo "	-e --efi || for efi installation"
+	echo "	-s --swap <number (MiB)> || example: --swap 1024"
 	echo ""
 	echo -e "==============================${CLEAR}\n"
 }
@@ -26,8 +27,17 @@ chrootcmd() {
 }
 
 legacy_install() {
-	checkcmd parted -s "$disk" mklabel msdos mkpart primary ext4 1MiB 100%
-	checkcmd mkfs.ext4 "$rootpart"
+	if [[ "$swap_flag" = true ]]; then
+		checkcmd parted -s "$disk" mklabel msdos mkpart primary linux-swap 1MiB "${swapvolume}MiB"
+		checkcmd parted -s "$disk" mkpart primary "${swapvolume}MiB" 100%
+		checkcmd mkfs.ext4 "$rootpart"
+		checkcmd mkswap "$swappart"
+		checkcmd swapon "$swappart"
+	else
+		checkcmd parted -s "$disk" mklabel msdos mkpart primary ext4 1MiB 100%
+		checkcmd mkfs.ext4 "$rootpart"
+	fi
+
 	checkcmd mount "$rootpart" /mnt
 	checkcmd pacstrap -K /mnt base linux linux-firmware
 	checkcmd genfstab -U /mnt >> /mnt/etc/fstab
@@ -43,8 +53,18 @@ efi_install() {
 	checkcmd parted -s "$disk" mklabel gpt mkpart ESP fat32 1MiB 513MiB
 	checkcmd parted -s "$disk" set 1 esp on
 	checkcmd mkfs.fat -F 32 "$efipart"
-	checkcmd parted -s "$disk" mkpart root ext4 513MiB 100%
-	checkcmd mkfs.ext4 "$rootpart"
+	
+	if [[ "$swap_flag" = true ]]; then
+		checkcmd parted -s "$disk" mkpart swap linux-swap 513MiB "${swapvolume}MiB" 
+		checkcmd parted -s "$disk" mkpart root ext4 "${swapvolume}MiB" 100%
+		checkcmd mkswap "$swappart"
+		checkcmd swapon "$swappart"
+		checkcmd mkfs.ext4 "$rootpart"
+	else
+		checkcmd parted -s "$disk" mkpart root ext4 513MiB 100%
+		checkcmd mkfs.ext4 "$rootpart"
+	fi
+
 	checkcmd mount "$rootpart" /mnt
 	checkcmd mkdir -p /mnt/boot
 	checkcmd mount "$efipart" /mnt/boot
@@ -83,7 +103,19 @@ while [[ $# -gt 0 ]]; do
 
 			shift 2
 			;;
+		-s|--swap)
+			if [[ -z "${2:-}" || "$2" == -* ]]; then
+				echo -e "\n${RED}Missing volume argument${CLEAR}\n"
+				exit 1
+			fi
 
+			swapvolume="$2"
+			((swapvolume += 1))
+			swap_flag=true
+
+			shift 2
+			;;
+				
 		-e|--efi)
 			efi_flag=true
 			shift
@@ -108,27 +140,60 @@ while [[ $# -gt 0 ]]; do
 done
 
 nvme_flag=false
-efi_flag=false
 
 if [[ "$disk" = /dev/nvme*  ]]; then
 	nvme_flag=true
 fi
 
 if [[ "$efi_flag" = true ]]; then
-	efipart="${disk}1"
-	rootpart="${disk}2"
+	if [[ "$swap_flag" = true ]]; then
+		efipart="${disk}1"
+		swappart="${disk}2"
+		rootpart="${disk}3"
+	else
+		efipart="${disk}1"
+		rootpart="${disk}2"
 
 	if [[ "$nvme_flag" = true ]]; then
-		efipart="${disk}p1"
-		rootpart="${disk}p2"
+		if [[ "$swap_flag" = true ]]; then
+			efipart="${disk}p1"
+			swappart="${disk}p2"
+			rootpart="${disk}p3"
+		else
+			efipart="${disk}p1"
+			rootpart="${disk}p2"
+	fi
+
+	diskvolume=$(blockdev --getsize64 disk)
+	swapvolume_byte=$((swapvolume * 1024 * 1024))
+	
+	if [[ "$swapvolume_byte" -gt "$diskvolume" ]]; then
+		echo -e "\n${RED}Swap volume its bigger than the whole disk${CLEAR}\n"
+		exit 1
 	fi
 
 	efi_install
 else
-	rootpart="${disk}1"
+	if [[ "$swap_flag" = true ]]; then
+		swappart="${disk}1"
+		rootpart="${disk}2"
+	else
+		rootpart="${disk}1"
 
 	if [[ "$nvme_flag" = true ]]; then
-		rootpart="${disk}p1"
+		if [[ "$swap_flag" = true ]]; then
+			swappart="${disk}p1"
+			rootpart="${disk}p2"
+		else
+			rootpart="${disk}p1"
+	fi
+
+	diskvolume=$(blockdev --getsize64 "$disk")
+	swapvolume_byte=$((swapvolume * 1024 * 1024))
+	
+	if [[ "$swapvolume_byte" -gt "$diskvolume" ]]; then
+		echo -e "\n${RED}Swap volume its bigger than the whole disk${CLEAR}\n"
+		exit 1
 	fi
 
 	legacy_install
