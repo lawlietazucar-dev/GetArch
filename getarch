@@ -104,8 +104,8 @@ while [[ $# -gt 0 ]]; do
 			shift 2
 			;;
 		-s|--swap)
-			if [[ -z "${2:-}" || "$2" == -* ]]; then
-				echo -e "\n${RED}Missing volume argument${CLEAR}\n"
+			if [[ -z "${2:-}" || ! "$2" =~ ^[0-9]+$ ]]; then
+				echo -e "\n${RED}Swap volume must be a non-negative integer${CLEAR}\n"
 				exit 1
 			fi
 
