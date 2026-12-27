@@ -41,6 +41,7 @@ legacy_install() {
 	checkcmd mount "$rootpart" /mnt
 	checkcmd pacstrap -K /mnt base linux linux-firmware
 	checkcmd genfstab -U /mnt >> /mnt/etc/fstab
+	echo -e "\n${YELLOW}===== ENTER PASSWORD =====${CLEAR}\n"
 	checkcmd chrootcmd passwd
 	checkcmd chrootcmd pacman -Syyu --noconfirm grub dhcpcd sudo vi vim
 	checkcmd chrootcmd mkinitcpio -P
@@ -70,6 +71,7 @@ efi_install() {
 	checkcmd mount "$efipart" /mnt/boot
 	checkcmd pacstrap -K /mnt base linux linux-firmware
 	checkcmd genfstab -U /mnt >> /mnt/etc/fstab
+	echo -e "\n${YELLOW}===== ENTER PASSWORD =====${CLEAR}\n"
 	checkcmd chrootcmd passwd
 	checkcmd chrootcmd pacman -Syyu --noconfirm grub efibootmgr dhcpcd sudo vi vim
 	checkcmd chrootcmd mkinitcpio -P
