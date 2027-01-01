@@ -2,6 +2,8 @@
 ###    GetArch is an autoinstallation script built in bash. It format and partition the selected disk
 ###    and install the operative system
 
+# ATTENTION - SWAP DOESN'T WORK WELL WITH EFI, I'M TRYING TO RESOLVE IT, WHEN YOU CHOOSE EFI AND SWAP, THE EFI EATS ~513 MiB OF SWAP. IF YOU'RE READING THIS, THE PROBLEM PERSISTS.
+
 ## Features:
     EFI
     SWAP
