@@ -23,7 +23,7 @@
     Operative System
 
 ## License:
-    !!! NOT OFICIAL YET !!! GNU Public License v3.0 (GPL)
+    GNU Public License v3.0 (GPL v3.0)
 
 ## Credits or contact:
     Me - lawlietazucar@gmail.com
