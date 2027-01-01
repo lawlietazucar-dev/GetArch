@@ -14,7 +14,7 @@
     Clone the project (or copy the source code)
     You must use an Arch environment for use archiso and create an iso with the script in
 
-## Usage and Examples (you also can see it executing: getarch --help):
+## Usage and Examples (you also can see it executing: ./getarch --help):
     -d --device <device> || example: --device sda
     -e --efi || for efi installation
     -s --swap <number (MiB)> || example: --swap 1024
@@ -23,7 +23,7 @@
     Operative System
 
 ## License:
-    GNU Public License v3.0 (GPL v3.0)
+    GNU Public License - 3.0 (GPL-3.0)
 
 ## Credits or contact:
     Me - lawlietazucar@gmail.com
