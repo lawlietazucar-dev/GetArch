@@ -1,9 +1,7 @@
 # **GetArch - Autoinstall Bash script for Arch Linux**
-###    GetArch is an autoinstallation script built in bash. It format and partition the selected disk
-###    and installs the operating system
-###    GetArch is an autoinstallation script built in bash. It format and partition the selected disk and installs the operating system
+###    GetArch is an autoinstallation script built in bash. It format and partition the selected disk and installs the operating system. For now, it's primarily designed for installations on virtual machines. 
 
-# ATTENTION - SWAP DOESN'T WORK WELL WITH EFI, I'M TRYING TO SOLVE IT. WHEN YOU CHOOSE EFI AND SWAP, THE EFI EATS ~513 MiB OF SWAP. IF YOU'RE READING THIS, THE PROBLEM PERSISTS.
+# ATTENTION - SWAP DOESN'T WORK PROPERLY WITH EFI, I'M TRYING TO SOLVE IT. WHEN YOU CHOOSE EFI AND SWAP, THE EFI EATS ~513 MiB OF SWAP. IF YOU'RE READING THIS, THE PROBLEM PERSISTS.
 
 ## Features:
     EFI
