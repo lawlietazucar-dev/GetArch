@@ -1,6 +1,8 @@
 # **GetArch - Autoinstall Bash script for Arch Linux**
 ###    GetArch is an autoinstallation script built in bash. It format and partition the selected disk
-###    and install the operative system
+###    and installs the operating system
+
+# ATTENTION - SWAP DOESN'T WORK WELL WITH EFI, I'M TRYING TO RESOLVE IT, WHEN YOU CHOOSE EFI AND SWAP, THE EFI EATS ~513 MiB OF SWAP. IF YOU'RE READING THIS, THE PROBLEM PERSISTS.
 
 # ATTENTION - SWAP DOESN'T WORK WELL WITH EFI, I'M TRYING TO RESOLVE IT, WHEN YOU CHOOSE EFI AND SWAP, THE EFI EATS ~513 MiB OF SWAP. IF YOU'RE READING THIS, THE PROBLEM PERSISTS.
 
@@ -10,11 +12,11 @@
 
 ## Future Features:
 	Disk Encryption
-    Separate Home parition
+    Separate Home partition
 
 ## Installation:
-    Clone the project (or copy the source code)
-    You must use an Arch environment for use archiso and create an iso with the script in
+    Install git inside the live environment of arch and
+    clone the repository with: git clone https://github.com/lawlietazucar-dev/GetArch.git
 
 ## Usage and Examples (you also can see it executing: ./getarch --help):
     -d --device <device> || example: --device sda
@@ -22,7 +24,7 @@
     -s --swap <number (MiB)> || example: --swap 1024
 
 ## Requirements:
-    Operative System
+    Operating System
 
 ## License:
     GNU Public License - 3.0 (GPL-3.0)
